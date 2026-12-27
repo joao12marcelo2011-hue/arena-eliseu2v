@@ -1,0 +1,274 @@
+/* =====================================================================
+   Arena Eliseu — Expansão Visual & Produtividade (hoje-nav.css v1.0)
+   Reaproveita o motor editorial do Arena do Altar sem quebrar o v8.2.
+   Temas: dark (Obsidiana), light (Pergaminho), emerald (Esmeralda), oled (Ônix)
+   ===================================================================== */
+
+/* ---- Novos Temas (Esmeralda & Ônix OLED) ---- */
+html[data-theme="emerald"] {
+  --bg: #071410;
+  --surface: #0c1f19;
+  --surface-2: #122b23;
+  --border: #1d4034;
+  --text: #ecfdf5;
+  --text-soft: #a7f3d0;
+  --muted: #6ee7b7;
+  --gold: #34d399;
+  --gold-bright: #6ee7b7;
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45, 212, 191, 0.14);
+}
+
+html[data-theme="oled"] {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-2: #141414;
+  --border: #262626;
+  --text: #f5f5f5;
+  --text-soft: #d4d4d4;
+  --muted: #a3a3a3;
+  --gold: #facc15;
+  --gold-bright: #fde047;
+  --teal: #38bdf8;
+  --teal-soft: rgba(56, 189, 248, 0.14);
+}
+
+/* ---- Faixa Rápida "Hoje" (Quick Bar) ---- */
+.ae-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--surface, #111622);
+  border: 1px solid var(--border, rgba(255,255,255,0.1));
+  box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}
+
+.ae-quick-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ae-ring-wrap {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.ae-ring-svg {
+  width: 48px;
+  height: 48px;
+  transform: rotate(-90deg);
+}
+
+.ae-ring-bg {
+  fill: none;
+  stroke: var(--border, rgba(255,255,255,0.14));
+  stroke-width: 5;
+}
+
+.ae-ring-fg {
+  fill: none;
+  stroke: var(--gold, #e5b95c);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.ae-ring-txt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--text, #f3f4f6);
+}
+
+.ae-quick-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ae-quick-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text, #f3f4f6);
+}
+
+.ae-quick-sub {
+  font-size: 0.78rem;
+  color: var(--muted, #9ca3af);
+}
+
+.ae-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ae-pill-btn {
+  appearance: none;
+  border: 1px solid var(--border, rgba(255,255,255,0.14));
+  background: var(--surface-2, rgba(255,255,255,0.06));
+  color: var(--text, #f3f4f6);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+
+.ae-pill-btn:hover {
+  border-color: var(--gold, #e5b95c);
+  transform: translateY(-1px);
+}
+
+.ae-pill-btn.primary {
+  background: var(--gold, #e5b95c);
+  color: #0b0e14;
+  border-color: transparent;
+}
+
+.ae-pill-btn.active {
+  background: var(--teal, #2dd4bf);
+  color: #061412;
+  border-color: transparent;
+}
+
+/* ---- Modo Foco de Leitura ---- */
+body.ae-focus-mode .topbar,
+body.ae-focus-mode .hero,
+body.ae-focus-mode .nav-dock,
+body.ae-focus-mode .site-footer {
+  display: none !important;
+}
+
+body.ae-focus-mode .wrap {
+  max-width: 780px;
+  padding-top: 18px;
+}
+
+.ae-focus-exit {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  display: none;
+}
+
+body.ae-focus-mode .ae-focus-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---- Barra Pomodoro Flutuante ---- */
+.ae-pomo-float {
+  position: fixed;
+  left: 14px;
+  bottom: 78px;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--surface, #111622);
+  border: 1px solid var(--gold, #e5b95c);
+  color: var(--text, #f3f4f6);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.ae-pomo-float.hidden {
+  display: none !important;
+}
+
+/* ---- Modal de Busca Rápida (Ctrl+K) ---- */
+.ae-cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(0,0,0,0.62);
+  display: grid;
+  place-items: start center;
+  padding: 12vh 14px 14px;
+}
+
+.ae-cmd-backdrop.hidden {
+  display: none !important;
+}
+
+.ae-cmd-box {
+  width: 100%;
+  max-width: 520px;
+  background: var(--surface, #111622);
+  border: 1px solid var(--border, rgba(255,255,255,0.14));
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+
+.ae-cmd-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(255,255,255,0.18));
+  background: var(--surface-2, rgba(255,255,255,0.06));
+  color: var(--text, #f3f4f6);
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.ae-cmd-list {
+  display: grid;
+  gap: 6px;
+  max-height: 52vh;
+  overflow-y: auto;
+}
+
+.ae-cmd-item {
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text, #f3f4f6);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.ae-cmd-item:hover,
+.ae-cmd-item:focus {
+  background: var(--surface-2, rgba(255,255,255,0.08));
+  border-color: var(--gold, #e5b95c);
+  outline: none;
+}
+
+.ae-cmd-tag {
+  font-size: 0.72rem;
+  color: var(--muted, #9ca3af);
+}
+
+@media (max-width: 640px) {
+  .ae-quick-bar { padding: 10px 12px; }
+  .ae-pomo-float { bottom: 86px; left: 10px; }
+}
