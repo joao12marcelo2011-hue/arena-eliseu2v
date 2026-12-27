@@ -1,10 +1,11 @@
-const CACHE_NAME = "arena-eliseu-v8.2.1";
-const DATA_CACHE = "arena-eliseu-data-v8.2.1";
+const CACHE_NAME = "arena-eliseu-v8.2.2";
+const DATA_CACHE = "arena-eliseu-data-v8.2.2";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./css/estilo.css",
+  "./css/hoje-nav.css",
   "./js/utils.js",
   "./js/dados-eliseu.js",
   "./js/questoes.js",
@@ -13,6 +14,7 @@ const CORE_ASSETS = [
   "./js/cloud-config.js",
   "./js/auth-db.js",
   "./js/app.js",
+  "./js/hoje-nav.js",
   "./manifest.webmanifest",
   "./icon.svg",
   "./assets/icon-192.png",
